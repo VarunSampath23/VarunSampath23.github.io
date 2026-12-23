@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper RKLU: Redistribute KL Distillation for Efficient Retain-Free Machine Unlearning has been accepted to ESANN 2026!
+[RKLU](/publications/#kumar2026rklu), our retain-free distillation method, was accepted at **ESANN 2026**.

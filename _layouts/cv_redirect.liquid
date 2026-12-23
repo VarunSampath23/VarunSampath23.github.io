@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV · {{ site.first_name }} {{ site.last_name }}</title>
+    <meta name="robots" content="noindex,follow">
+    <meta http-equiv="refresh" content="0; url={{ site.cv_pdf | relative_url }}">
+    <link rel="canonical" href="{{ site.cv_pdf | absolute_url }}">
+  </head>
+  <body>
+    <main>
+      <h1>Curriculum vitae</h1>
+      <p><a href="{{ site.cv_pdf | relative_url }}">Open {{ site.first_name }} {{ site.last_name }}’s CV (PDF)</a>.</p>
+    </main>
+  </body>
+</html>

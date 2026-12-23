@@ -1,0 +1,48 @@
+---
+---
+<div class="paper" id="{{ entry.key }}">
+  <h3 class="title">{{ entry.title }}</h3>
+  <div class="author">
+    {%- for author in entry.author_array -%}
+      {%- assign author_last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+      {%- unless forloop.first -%}
+        {%- if forloop.last -%}
+          {%- if forloop.length > 2 -%}{{ ", and " }}{%- else -%}{{ " and " }}{%- endif -%}
+        {%- else -%}{{ ", " }}{%- endif -%}
+      {%- endunless -%}
+      {%- if site.scholar.last_name contains author_last and site.scholar.first_name contains author.first -%}
+        <em>{{ author.first }} {{ author.last }}</em>
+      {%- else -%}
+        {{ author.first }} {{ author.last }}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="periodical">
+    {% if entry.journal %}{{ entry.journal }}{% elsif entry.booktitle %}{{ entry.booktitle }}{% elsif entry.school %}{{ entry.school }}{% endif %}{% if entry.year %}, {{ entry.year }}{% endif %}
+  </div>
+  {% if entry.note %}<div class="periodical">{{ entry.note }}</div>{% endif %}
+  <div class="links">
+    {% if entry.pdf %}
+      <a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}" aria-label="Read PDF: {{ entry.title | escape }}">PDF</a>
+    {% endif %}
+    {% if entry.html %}
+      <a href="{% if entry.html contains '://' %}{{ entry.html }}{% else %}{{ entry.html | prepend: '/assets/html/' | relative_url }}{% endif %}">Paper page</a>
+    {% endif %}
+    {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+    {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
+    {% if entry.code %}
+      <a href="{{ entry.code }}">{{ entry.code_label | default: 'Code' }}</a>
+    {% else %}
+      <a href="https://github.com/{{ site.data.socials.github_username }}" aria-label="GitHub profile (no paper-specific repository linked)">GitHub</a>
+    {% endif %}
+    {% if entry.poster %}<a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Poster</a>{% endif %}
+    {% if entry.slides %}<a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Slides</a>{% endif %}
+    {% if entry.supp %}<a href="{% if entry.supp contains '://' %}{{ entry.supp }}{% else %}{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}{% endif %}">Supplement</a>{% endif %}
+    {% if entry.website %}<a href="{{ entry.website }}">Project</a>{% endif %}
+    {% if entry.video %}<a href="{{ entry.video }}">Video</a>{% endif %}
+    {% if entry.blog %}<a href="{{ entry.blog }}">Blog</a>{% endif %}
+    {% if entry.abstract %}<details class="abstract-toggle"><summary>Abstract</summary><p class="abstract-summary">{{ entry.abstract }}</p></details>{% endif %}
+    {% if entry.bibtex_show %}<details class="abstract-toggle"><summary>BibTeX</summary><pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre></details>{% endif %}
+  </div>
+  {% if entry.award %}<p class="paper-award">{{ entry.award | markdownify | strip_html }}</p>{% endif %}
+</div>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include metadata.liquid %}
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+    <link rel="icon" href="{{ '/assets/img/prof_pic.jpg' | relative_url }}" type="image/jpeg">
+  </head>
+  <body class="academic-site">
+    {% assign full_name = site.first_name | append: ' ' | append: site.last_name %}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-width site-header-inner">
+        <a class="site-name" href="{{ '/' | relative_url }}">{{ full_name }}</a>
+        <nav aria-label="Main navigation">
+          <a href="{{ '/' | relative_url }}"{% if page.permalink == '/' %} aria-current="page"{% endif %}>Home</a>
+          <a href="{{ '/publications/' | relative_url }}"{% if page.permalink == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+          <a href="{{ site.cv_pdf | relative_url }}">CV <span class="pdf-label">(PDF)</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="site-width main-content">
+      {{ content }}
+    </main>
+    <footer class="site-footer site-width">
+      <span>© {{ site.time | date: '%Y' }} {{ full_name }}</span>
+      <span>University of Southern Denmark · Odense, Denmark</span>
+    </footer>
+  </body>
+</html>

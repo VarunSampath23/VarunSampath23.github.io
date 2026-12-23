@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Started PhD in Responsible AI at University Of Southern Denmark, Odense, under the guidance of Dr. Vinay Chakravarthi Gogineni and Dr. Esmaeil S. Nadimi :sparkles: :smile:
+Started my PhD in Responsible AI at the University of Southern Denmark, advised by Dr. Vinay Chakravarthi Gogineni and Dr. Esmaeil S. Nadimi.

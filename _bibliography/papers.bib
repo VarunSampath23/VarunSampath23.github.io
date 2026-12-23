@@ -1,25 +1,34 @@
 @inproceedings{
   kumar2026controlling,
+  abstract = {Forget-set sample order can substantially change the behavior of gradient-ascent unlearning, even when the optimization budget is fixed. A local second-order analysis connects this effect to the non-commutativity of updates. By processing examples from lower to higher predictive uncertainty, the proposed ordering limits early parameter drift and improves the balance between forgetting and retained-model utility on vision and text classification benchmarks, including the retain-data-free setting.},
   title = {Controlling Path Dependence in Gradient Ascent Unlearning through Forget-Set Ordering},
-  author = {Varun Sampath Kumar and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
+  author = {Kumar, Varun Sampath and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
   booktitle = {Annual Conference on Uncertainty in Artificial Intelligence (UAI)},
   year={2026},
   abbr={UAI},
-  pdf={https://openreview.net/forum?id=5zUUQMS5XS}
+  selected={true},
+  code={https://github.com/VarunSampath23/CurriculumUnlearning},
+  html={https://proceedings.mlr.press/v337/kumar26a.html},
+  pdf={https://raw.githubusercontent.com/mlresearch/v337/main/assets/kumar26a/kumar26a.pdf}
 }
 
 
 @inproceedings{kumar2026FINU,
-  author    = {Varun Sampath Kumar and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
+  abstract = {FINU tackles zero-shot unlearning without access to retained training examples. It uses Fisher information to adaptively select parameters associated with the forget set at each network layer, then optimizes noise within those parameters to increase loss on the targeted examples while protecting useful knowledge. The method is evaluated for class, subclass and instance forgetting on CIFAR-100, CIFARSuper20 and ImageNet-1k.},
+  author = {Kumar, Varun Sampath and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
   title     = {FINU: Fisher-Informed Noise Injection for Efficient Zero-Shot Unlearning},
   booktitle = {The International Joint Conference on Neural Networks (Oral)},
   year      = {2026},
   abbr={IJCNN},
+  selected={true},
+  code={https://github.com/VarunSampath23/FINU-Unlearning},
+  doi={10.1109/IJCNN69854.2026.11730067},
   pdf={https://linklings.s3.amazonaws.com/organizations/WCCI/wcci2026/submissions/stype114/Ju4RU-ijcnn_pap4625s2.pdf}
 }
 
 @inproceedings{kumar2026on,
-  author    = {Varun Sampath Kumar and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
+  abstract = {Changing the order of identical forget-set samples leads gradient-ascent unlearning to different forgetting and retention outcomes under the same optimization budget. Experiments on CIFAR-10 and TinyImageNet show that systematic orderings can select distinct trajectory regimes, while random ordering has high variability. The effect persists across uncertainty, loss and gradient-norm ordering criteria, motivating trajectory-aware evaluation.},
+  author = {Kumar, Varun Sampath and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
   title     = {On the Path Dependence of Gradient Ascent-Based Unlearning},
   booktitle = {ICLR 2026 Workshop on Test Time Updates (Main Track)},
   year      = {2026},
@@ -28,19 +37,25 @@
 }
 
 @inproceedings{kumar2026rklu,
-  author    = {Varun Sampath Kumar and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
+  abstract = {RKLU performs retain-set-free unlearning through KL-based distillation. A target distribution is constructed by suppressing the forgotten class probability and reallocating that mass among the remaining classes. Fine-tuning toward this target aims to remove the designated class influence without accessing retained training data, and experiments on visual and textual classification tasks show effective forgetting with limited utility degradation.},
+  author = {Kumar, Varun Sampath and Esmaeil S. Nadimi and Vinay Chakravarthi Gogineni},
   title     = {RKLU: Redistributive {KL} Distillation for Efficient Retain-Free Machine Unlearning},
   booktitle = {European Symposium on Artificial Neural Networks, 
                Computational Intelligence and Machine Learning (ESANN)},
   year      = {2026},
   abbr={ESANN},
+  selected={true},
+  code={https://github.com/VarunSampath23/RKLU-Unlearning},
+  code_label={Repository},
+  doi={10.14428/esann/2026.ES2026-80},
 pdf={https://www.esann.org/sites/default/files/proceedings/2026/ES2026-80.pdf}
 }
 
 @inproceedings{
 kumar2025selective,
-title={Selective Knowledge Unlearning via Self-Distillation with Auxiliary Forget-Set Model},
-author={Varun Sampath Kumar},
+abstract = {This work introduces a self-distillation approach to selective forgetting in language models. A separate model trained on the forget set supplies token-level signals used to penalize knowledge associated with the targeted training data during fine-tuning. Experiments on WikiText-2 examine forgetting through perplexity and top-k accuracy, alongside performance on the remaining data.},
+  title={Selective Knowledge Unlearning via Self-Distillation with Auxiliary Forget-Set Model},
+author = {Kumar, Varun Sampath},
 abbr={ICML-W},
 booktitle={ICML 2025 Workshop on Machine Unlearning for Generative AI},
 year={2025},
