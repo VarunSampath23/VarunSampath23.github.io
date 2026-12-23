@@ -1,0 +1,20 @@
+{% assign updates = site.news | sort: 'date' | reverse %}
+{% assign update_limit = include.limit | default: updates.size %}
+{% if updates.size > 0 %}
+  {% if include.scrollable %}<div class="news-scroll" role="region" aria-label="Recent news; scroll for earlier updates" tabindex="0">{% endif %}
+  <ul class="news-list">
+    {% for item in updates limit: update_limit %}
+      <li>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+        <div class="news-text">
+          {% if item.inline -%}
+            {{- item.content | markdownify -}}
+          {%- else %}
+            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if include.scrollable %}</div>{% endif %}
+{% endif %}

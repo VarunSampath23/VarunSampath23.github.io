@@ -5,5 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper Controlling Path Dependence in Gradient Ascent Unlearning through Forget-Set Ordering has been accepted to UAI 2026!
-
+Our paper on [forget-set ordering](/publications/#kumar2026controlling) was accepted at **UAI 2026**.

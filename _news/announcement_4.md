@@ -5,5 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper FINU: Fisher Informed Noise Injection for Efficient Zero Shot Machine Unlearning has been accepted to IJCNN 2026!
-
+[FINU](/publications/#kumar2026FINU), our Fisher-informed zero-shot unlearning method, was accepted at **IJCNN 2026** (oral).

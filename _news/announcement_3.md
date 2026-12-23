@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Presented our paper On the Path Dependence of Gradient Ascent-Based Unlearning at ICLR TTU Workshop 2026 in Rio De Janeiro!
+Presented our [work on gradient-ascent unlearning](/publications/#kumar2026on) at the **ICLR 2026 TTU Workshop** in Rio de Janeiro.
