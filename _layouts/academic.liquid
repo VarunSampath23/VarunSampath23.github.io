@@ -13,8 +13,20 @@
       <div class="site-width site-header-inner">
         <a class="site-name" href="{{ '/' | relative_url }}">{{ full_name }}</a>
         <nav aria-label="Main navigation">
-          <a href="{{ '/' | relative_url }}"{% if page.permalink == '/' %} aria-current="page"{% endif %}>Home</a>
-          <a href="{{ '/publications/' | relative_url }}"{% if page.permalink == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+          <a
+            href="{{ '/' | relative_url }}"
+            {% if page.permalink == '/' %}
+              aria-current="page"
+            {% endif %}
+            >Home</a
+          >
+          <a
+            href="{{ '/publications/' | relative_url }}"
+            {% if page.permalink == '/publications/' %}
+              aria-current="page"
+            {% endif %}
+            >Publications</a
+          >
           <a href="{{ site.cv_pdf | relative_url }}">CV <span class="pdf-label">(PDF)</span></a>
         </nav>
       </div>
@@ -23,7 +35,10 @@
       {{ content }}
     </main>
     <footer class="site-footer site-width">
-      <span>© {{ site.time | date: '%Y' }} {{ full_name }}</span>
+      <span
+        >© {{ site.time | date: '%Y' }}
+        {{ full_name -}}
+      </span>
       <span>University of Southern Denmark · Odense, Denmark</span>
     </footer>
   </body>

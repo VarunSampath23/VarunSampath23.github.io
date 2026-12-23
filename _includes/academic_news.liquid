@@ -7,7 +7,9 @@
       <li>
         <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
         <div class="news-text">
-          {% if item.inline %}{{ item.content | markdownify }}{% else %}
+          {% if item.inline -%}
+            {{- item.content | markdownify -}}
+          {%- else %}
             <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
           {% endif %}
         </div>
